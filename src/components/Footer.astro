@@ -1,0 +1,32 @@
+---
+import { site } from '../site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="/logo.webp" alt={site.name} width="640" height="148" loading="lazy" />
+      <p>Computer sales, chip-level service and IT support in Tirur.</p>
+    </div>
+    <div class="foot-col">
+      <h3>Explore</h3>
+      <a href="/#sales">Sales</a>
+      <a href="/#services">Services</a>
+      <a href="/#business">For Business</a>
+      <a href="/#contact">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h3>Contact</h3>
+      {site.phones.map((p) => <a href={p.href}>{p.label}</a>)}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+    <div class="foot-col">
+      <h3>Visit</h3>
+      <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <p>© {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>

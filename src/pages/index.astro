@@ -1,0 +1,238 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, sales, services } from '../site';
+
+const primary = site.phones[0];
+const wa = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Pentron Computers, ')}`
+  : '';
+
+const highlights = ['Chip-level repair', 'Mac & console service', 'AMC for offices', 'Genuine software'];
+
+const business = [
+  { icon: 'contract', title: 'AMC & ASC contracts', text: 'Scheduled maintenance and priority support for every machine in your office.' },
+  { icon: 'building', title: 'Corporate supply', text: 'Laptops, desktops, servers and peripherals, sourced in bulk.' },
+  { icon: 'firewall', title: 'Networks & firewalls', text: 'Wired and Wi-Fi networks set up and secured.' },
+  { icon: 'pos', title: 'POS & billing', text: 'Billing counters with hardware, printers and software ready to go.' },
+];
+---
+
+<Base>
+  <Header />
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow rise" style="--d: 0ms">
+            <span class="dot" aria-hidden="true"></span> Naduvilangadi, Tirur
+          </p>
+          <h1 class="rise" style="--d: 80ms">
+            <span class="line">Computers sold right.</span>
+            <span class="line silver">Repaired right.</span>
+          </h1>
+          <p class="lede rise" style="--d: 160ms">
+            Laptops, desktops, gaming rigs, printers and networking, along with chip-level repair, AMC contracts
+            and data recovery for homes and businesses in Tirur.
+          </p>
+          <div class="actions rise" style="--d: 240ms">
+            <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={18} /> {primary.label}</a>
+            {wa && (
+              <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} /> WhatsApp
+              </a>
+            )}
+            <a class="btn btn-link" href={site.mapLink} target="_blank" rel="noopener">
+              Get directions <Icon name="arrow" size={16} />
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art rise" style="--d: 200ms" aria-hidden="true">
+          <div class="art-card">
+            <svg class="waves" viewBox="0 0 400 400" fill="none">
+              <defs>
+                <linearGradient id="arc" x1="0" y1="400" x2="400" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".9" />
+                  <stop offset="1" stop-color="#8ea0bf" stop-opacity=".15" />
+                </linearGradient>
+              </defs>
+              <g stroke="url(#arc)" stroke-linecap="round">
+                <path class="w w1" d="M40 300a60 60 0 0 1 60 60" stroke-width="14" />
+                <path class="w w2" d="M40 230a130 130 0 0 1 130 130" stroke-width="14" />
+                <path class="w w3" d="M40 160a200 200 0 0 1 200 200" stroke-width="14" />
+                <path class="w w4" d="M40 90a270 270 0 0 1 270 270" stroke-width="10" />
+                <path class="w w5" d="M40 20a340 340 0 0 1 340 340" stroke-width="6" />
+              </g>
+              <circle cx="40" cy="360" r="14" fill="#fff" />
+            </svg>
+            <img class="art-mark" src="/mark.webp" alt="" width="356" height="252" />
+            <ul class="art-tags">
+              <li>Sales</li>
+              <li>Service</li>
+              <li>Support</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="highlights rise" style="--d: 320ms">
+          {highlights.map((h) => <li><span class="tick" aria-hidden="true"></span>{h}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sales -->
+    <section id="sales" class="section">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Sales</p>
+          <h2>Hardware and software for <span class="silver">home, office and play</span></h2>
+          <p>From a single laptop to equipment for a whole office, we help you pick the right hardware for the job.</p>
+        </header>
+        <ul class="cards">
+          {sales.map((s, i) => (
+            <li class="card" data-reveal style={`--d:${(i % 3) * 70}ms`}>
+              <span class="card-icon"><Icon name={s.icon} /></span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Services</p>
+          <h2>Repair down to <span class="silver">the chip</span></h2>
+          <p>
+            We repair boards, not just swap parts. Laptops, desktops, all-in-ones and Macs, as well as printers,
+            projectors, consoles and storage.
+          </p>
+        </header>
+        <ul class="list" data-reveal>
+          {services.map((s) => (
+            <li class="row">
+              <span class="row-icon"><Icon name={s.icon} size={22} /></span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Business -->
+    <section id="business" class="section">
+      <div class="wrap">
+        <div class="biz" data-reveal>
+          <div class="biz-copy">
+            <p class="kicker">For Business</p>
+            <h2>Your office's <span class="silver">IT partner</span></h2>
+            <p>
+              Schools, clinics, shops and offices rely on us for supply, setup and ongoing maintenance. Tell us
+              what you run and we'll put together a plan that fits.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={18} /> Talk to us</a>
+              <a class="btn btn-ghost" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> Email</a>
+            </div>
+          </div>
+          <ul class="biz-grid">
+            {business.map((b) => (
+              <li>
+                <span class="card-icon"><Icon name={b.icon} /></span>
+                <h3>{b.title}</h3>
+                <p>{b.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="wrap">
+        <header class="section-head" data-reveal>
+          <p class="kicker">Visit or call</p>
+          <h2>Find us in <span class="silver">Naduvilangadi</span></h2>
+        </header>
+
+        <div class="contact" data-reveal>
+          <div class="contact-card">
+            <div class="c-item">
+              <span class="c-icon"><Icon name="pin" size={20} /></span>
+              <div>
+                <h3>Address</h3>
+                <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
+                <a class="text-link" href={site.mapLink} target="_blank" rel="noopener">
+                  Open in Google Maps <Icon name="arrow" size={14} />
+                </a>
+              </div>
+            </div>
+            <div class="c-item">
+              <span class="c-icon"><Icon name="phone" size={20} /></span>
+              <div>
+                <h3>Phone{site.contactPerson && <span class="muted"> · {site.contactPerson}</span>}</h3>
+                {site.phones.map((p) => <a class="big-link" href={p.href}>{p.label}</a>)}
+              </div>
+            </div>
+            <div class="c-item">
+              <span class="c-icon"><Icon name="mail" size={20} /></span>
+              <div>
+                <h3>Email</h3>
+                <a class="big-link" href={`mailto:${site.email}`}>{site.email}</a>
+              </div>
+            </div>
+            {site.hours && (
+              <div class="c-item">
+                <span class="c-icon"><Icon name="clock" size={20} /></span>
+                <div>
+                  <h3>Hours</h3>
+                  <p>{site.hours}</p>
+                </div>
+              </div>
+            )}
+            <div class="actions">
+              <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={18} /> Call</a>
+              {wa && (
+                <a class="btn btn-ghost" href={wa} target="_blank" rel="noopener">
+                  <Icon name="whatsapp" size={18} /> WhatsApp
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="map">
+            <iframe
+              title="Pentron Computers on Google Maps"
+              src={site.mapEmbed}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  {wa && (
+    <a class="fab" href={wa} target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <Icon name="whatsapp" size={26} />
+    </a>
+  )}
+</Base>

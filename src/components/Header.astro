@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site';
+
+const nav = [
+  { href: '/#sales', label: 'Sales' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#business', label: 'For Business' },
+  { href: '/#contact', label: 'Contact' },
+];
+const primary = site.phones[0];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img src="/logo.webp" alt={site.name} width="640" height="148" />
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+
+    <a class="btn btn-sm btn-primary call" href={primary.href}>
+      <Icon name="phone" size={16} />
+      <span>Call now</span>
+    </a>
+
+    <details class="mobile-nav">
+      <summary aria-label="Menu"><Icon name="menu" /></summary>
+      <div class="sheet">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={16} /> {primary.label}</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Close the mobile menu after picking a link.
+  document.querySelectorAll('.mobile-nav .sheet a').forEach((a) =>
+    a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),
+  );
+</script>

@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: pentron-website:latest
+    container_name: pentron-website
+    ports:
+      - "8080:80"
+    restart: unless-stopped
