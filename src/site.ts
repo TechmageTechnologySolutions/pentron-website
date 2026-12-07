@@ -13,7 +13,8 @@ export const site = {
   ],
   // WhatsApp number in international format, digits only. Leave empty to hide WhatsApp buttons.
   whatsapp: '919895535000',
-  email: 'pentrontirur@gmail.com',
+  // The first address is used for the Email button and search-engine data.
+  emails: ['info@pentroncomputers.com', 'pentrontirur@gmail.com'],
 
   address: {
     lines: ['Kayalmadathil Arcade', 'Tanur Road, Naduvilangadi', 'Tirur, Kerala 676107'],

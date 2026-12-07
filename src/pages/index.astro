@@ -140,7 +140,7 @@ const business = [
             </p>
             <div class="actions">
               <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={18} /> Talk to us</a>
-              <a class="btn btn-ghost" href={`mailto:${site.email}`}><Icon name="mail" size={18} /> Email</a>
+              <a class="btn btn-ghost" href={`mailto:${site.emails[0]}`}><Icon name="mail" size={18} /> Email</a>
             </div>
           </div>
           <ul class="biz-grid">
@@ -187,7 +187,7 @@ const business = [
               <span class="c-icon"><Icon name="mail" size={20} /></span>
               <div>
                 <h3>Email</h3>
-                <a class="big-link" href={`mailto:${site.email}`}>{site.email}</a>
+                {site.emails.map((e) => <a class="big-link" href={`mailto:${e}`}>{e}</a>)}
               </div>
             </div>
             {site.hours && (

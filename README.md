@@ -19,7 +19,7 @@ npm run preview   # serve the built dist/ → http://localhost:4321
 
 | What                                                 | Where                                         |
 | ---------------------------------------------------- | --------------------------------------------- |
-| Phones, WhatsApp, email, address, map, hours, GA id  | `src/site.ts`                                 |
+| Phones, WhatsApp, emails, address, map, hours, GA id | `src/site.ts`                                 |
 | Sales and service lists                              | `src/site.ts` (`sales`, `services`)           |
 | Page sections and copy                               | `src/pages/index.astro`                       |
 | Header / footer                                      | `src/components/Header.astro`, `Footer.astro` |

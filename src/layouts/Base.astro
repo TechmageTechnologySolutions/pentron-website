@@ -21,7 +21,7 @@ const jsonLd = {
   logo: new URL('/icon-512.png', site.url).href,
   image: ogImage,
   telephone: site.phones.map((p) => p.href.replace('tel:', '')),
-  email: site.email,
+  email: site.emails[0],
   hasMap: site.mapLink,
   address: {
     '@type': 'PostalAddress',
