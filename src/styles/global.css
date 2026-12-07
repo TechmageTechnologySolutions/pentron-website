@@ -736,10 +736,22 @@ address {
   margin-top: 3rem;
 }
 .legal p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
   padding-block: 1.5rem;
   border-top: 1px solid var(--line);
   color: var(--ink-3);
   font-size: 0.85rem;
+}
+
+.legal a {
+  color: var(--ink-2);
+  transition: color 0.2s;
+}
+.legal a:hover {
+  color: var(--ink);
 }
 
 /* WhatsApp floating button */
