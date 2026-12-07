@@ -25,7 +25,7 @@ npm run preview   # serve the built dist/ → http://localhost:4321
 | Header / footer                                      | `src/components/Header.astro`, `Footer.astro` |
 | Icons                                                | `src/components/Icon.astro`                   |
 | Colours, typography, animation                       | `src/styles/global.css`                       |
-| Logo / mark                                          | `public/logo.webp`, `public/mark.webp` (sources in `src/assets/`) |
+| Logo / mark                                          | `public/logo.webp` (sources in `src/assets/`) |
 | Favicons, social preview                             | `public/*.png`, `public/og.png`               |
 
 Fields in `src/site.ts` that are left empty are hidden: `hours`, `whatsapp`, `gaId`.
