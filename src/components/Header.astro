@@ -14,29 +14,45 @@ const primary = site.phones[0];
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label={`${site.name} home`}>
-      <img src="/logo.webp" alt={site.name} width="640" height="148" />
+      <span class="logo" role="img" aria-label={site.name}></span>
     </a>
 
     <nav class="nav" aria-label="Main">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
     </nav>
 
-    <a class="btn btn-sm btn-primary call" href={primary.href}>
-      <Icon name="phone" size={16} />
-      <span>Call now</span>
-    </a>
+    <div class="bar-end">
+      <button class="theme-toggle" type="button" aria-label="Switch between dark and light theme" title="Switch theme">
+        <span class="sun"><Icon name="sun" size={18} /></span>
+        <span class="moon"><Icon name="moon" size={18} /></span>
+      </button>
 
-    <details class="mobile-nav">
-      <summary aria-label="Menu"><Icon name="menu" /></summary>
-      <div class="sheet">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-        <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={16} /> {primary.label}</a>
-      </div>
-    </details>
+      <a class="btn btn-sm btn-primary call" href={primary.href}>
+        <Icon name="phone" size={16} />
+        <span>Call now</span>
+      </a>
+
+      <details class="mobile-nav">
+        <summary aria-label="Menu"><Icon name="menu" /></summary>
+        <div class="sheet">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a class="btn btn-primary" href={primary.href}><Icon name="phone" size={16} /> {primary.label}</a>
+        </div>
+      </details>
+    </div>
   </div>
 </header>
 
 <script>
+  // Theme toggle: flip the current theme and remember the choice.
+  const root = document.documentElement;
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.classList.add('theme-anim');
+    (window as any).__setTheme(next);
+    setTimeout(() => root.classList.remove('theme-anim'), 400);
+  });
+
   // Close the mobile menu after picking a link.
   document.querySelectorAll('.mobile-nav .sheet a').forEach((a) =>
     a.addEventListener('click', () => a.closest('details')?.removeAttribute('open')),

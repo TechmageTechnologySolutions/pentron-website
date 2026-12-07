@@ -19,9 +19,38 @@
   --ink: #eef1f7;
   --ink-2: #a8b1c2;
   --ink-3: #737e92;
-  --silver: linear-gradient(180deg, #ffffff 10%, #aeb8ca 95%);
+  --silver-a: #ffffff;
+  --silver-b: #aeb8ca;
+  --silver: linear-gradient(180deg, var(--silver-a) 10%, var(--silver-b) 95%);
+  --logo: linear-gradient(180deg, #ffffff, #c9d0dc);
   --accent: #7fa6e8;
   --wa: #25d366;
+  --selection: rgba(127, 166, 232, 0.35);
+
+  --btn-bg: linear-gradient(180deg, #ffffff, #d3d9e4);
+  --btn-fg: #0a0f1a;
+  --btn-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 24px -10px rgba(200, 215, 240, 0.55);
+  --btn-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 32px -12px rgba(200, 215, 240, 0.7);
+  --ghost-hover-line: rgba(255, 255, 255, 0.26);
+  --header-bg: rgba(7, 11, 19, 0.72);
+  --sheet-bg: rgba(12, 18, 30, 0.96);
+  --shadow-pop: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  --art-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  --glow-1: rgba(120, 150, 210, 0.16);
+  --glow-2: rgba(255, 255, 255, 0.05);
+  --card-bg: var(--surface);
+  --card-shadow: none;
+  --card-glow: rgba(160, 185, 230, 0.12);
+  --icon-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  --icon-fg: #dfe5f0;
+  --row-bg: var(--bg-2);
+  --row-hover: #101827;
+  --biz-bg: radial-gradient(80% 120% at 100% 0%, rgba(127, 166, 232, 0.1), transparent 60%),
+    linear-gradient(160deg, #111827, #090d16);
+  --biz-inset: rgba(255, 255, 255, 0.06);
+  --biz-item: rgba(255, 255, 255, 0.025);
+  --foot-bg: #05080e;
+  --map-filter: var(--map-filter);
 
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -31,6 +60,59 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --section: clamp(4.5rem, 10vw, 7.5rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+/* Light theme. The head script sets data-theme from the saved choice, else the system setting. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6fa;
+  --bg-2: #eceff5;
+  --surface: #ffffff;
+  --surface-2: #f7f9fc;
+  --line: rgba(15, 26, 46, 0.09);
+  --line-2: rgba(15, 26, 46, 0.15);
+  --ink: #0d1526;
+  --ink-2: #485469;
+  --ink-3: #6b768a;
+  --silver-a: #0d1526;
+  --silver-b: #5d6a82;
+  --logo: linear-gradient(180deg, #1c2739, #0b1220);
+  --accent: #2f5fb3;
+  --selection: rgba(47, 95, 179, 0.2);
+
+  --btn-bg: linear-gradient(180deg, #1c2739, #0b1220);
+  --btn-fg: #ffffff;
+  --btn-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 8px 22px -10px rgba(11, 18, 32, 0.5);
+  --btn-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 14px 30px -12px rgba(11, 18, 32, 0.55);
+  --ghost-hover-line: rgba(15, 26, 46, 0.28);
+  --header-bg: rgba(244, 246, 250, 0.8);
+  --sheet-bg: rgba(255, 255, 255, 0.97);
+  --shadow-pop: 0 24px 48px -16px rgba(15, 26, 46, 0.22);
+  --art-shadow: 0 40px 70px -30px rgba(15, 26, 46, 0.45);
+  --glow-1: rgba(90, 130, 210, 0.14);
+  --glow-2: rgba(255, 255, 255, 0.7);
+  --card-bg: #ffffff;
+  --card-shadow: 0 1px 2px rgba(15, 26, 46, 0.04);
+  --card-glow: rgba(90, 130, 210, 0.08);
+  --icon-bg: linear-gradient(160deg, #ffffff, #e9edf4);
+  --icon-fg: #1c2739;
+  --row-bg: #ffffff;
+  --row-hover: #f7f9fc;
+  --biz-bg: radial-gradient(80% 120% at 100% 0%, rgba(47, 95, 179, 0.08), transparent 60%),
+    linear-gradient(160deg, #ffffff, #eef1f7);
+  --biz-inset: rgba(255, 255, 255, 0.9);
+  --biz-item: var(--bg);
+  --foot-bg: #e9edf4;
+  --map-filter: none;
+}
+
+/* Smooth cross-fade only while switching themes, so normal hovers stay snappy. */
+.theme-anim,
+.theme-anim *,
+.theme-anim *::before,
+.theme-anim *::after {
+  transition: background-color 0.35s, border-color 0.35s, color 0.35s, box-shadow 0.35s !important;
 }
 
 *,
@@ -89,7 +171,7 @@ address {
   font-style: normal;
 }
 ::selection {
-  background: rgba(127, 166, 232, 0.35);
+  background: var(--selection);
 }
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -155,12 +237,12 @@ address {
   font-size: 0.875rem;
 }
 .btn-primary {
-  background: linear-gradient(180deg, #ffffff, #d3d9e4);
-  color: #0a0f1a;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 24px -10px rgba(200, 215, 240, 0.55);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: var(--btn-shadow);
 }
 .btn-primary:hover {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 14px 32px -12px rgba(200, 215, 240, 0.7);
+  box-shadow: var(--btn-shadow-hover);
 }
 .btn-ghost {
   background: var(--surface);
@@ -169,7 +251,7 @@ address {
 }
 .btn-ghost:hover {
   background: var(--surface-2);
-  border-color: rgba(255, 255, 255, 0.26);
+  border-color: var(--ghost-hover-line);
 }
 .btn-link {
   padding-inline: 0.5rem;
@@ -202,7 +284,7 @@ address {
   transition: background-color 0.3s, border-color 0.3s, backdrop-filter 0.3s;
 }
 .site-header.scrolled {
-  background: rgba(7, 11, 19, 0.72);
+  background: var(--header-bg);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom-color: var(--line);
@@ -213,13 +295,58 @@ address {
   gap: 2rem;
   height: 4.5rem;
 }
-.brand img {
+.logo {
+  display: block;
+  aspect-ratio: 640 / 148;
+  background: var(--logo);
+  -webkit-mask: url('/logo.webp') center / contain no-repeat;
+  mask: url('/logo.webp') center / contain no-repeat;
+}
+.brand .logo {
   width: 150px;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.theme-toggle:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.theme-toggle .icon {
+  transition: transform 0.5s var(--ease);
+}
+.theme-toggle:active .icon {
+  transform: rotate(40deg) scale(0.9);
+}
+/* show the sun in dark mode (to go light) and the moon in light mode */
+.theme-toggle .moon,
+[data-theme='light'] .theme-toggle .sun {
+  display: none;
+}
+[data-theme='light'] .theme-toggle .moon {
+  display: block;
 }
 .nav {
   display: flex;
   gap: 0.25rem;
   margin-left: auto;
+}
+.bar-end {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 .nav a {
   padding: 0.5rem 0.85rem;
@@ -234,7 +361,6 @@ address {
 }
 .mobile-nav {
   display: none;
-  margin-left: auto;
   position: relative;
 }
 .mobile-nav summary {
@@ -262,9 +388,9 @@ address {
   padding: 0.6rem;
   border-radius: var(--radius);
   border: 1px solid var(--line-2);
-  background: rgba(12, 18, 30, 0.96);
+  background: var(--sheet-bg);
   backdrop-filter: blur(16px);
-  box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  box-shadow: var(--shadow-pop);
   animation: drop 0.25s var(--ease);
 }
 .sheet > a:not(.btn) {
@@ -299,8 +425,8 @@ address {
   position: absolute;
   inset: -30% -10% auto;
   height: 120%;
-  background: radial-gradient(50% 45% at 72% 35%, rgba(120, 150, 210, 0.16), transparent 70%),
-    radial-gradient(40% 40% at 15% 10%, rgba(255, 255, 255, 0.05), transparent 70%);
+  background: radial-gradient(50% 45% at 72% 35%, var(--glow-1), transparent 70%),
+    radial-gradient(40% 40% at 15% 10%, var(--glow-2), transparent 70%);
   pointer-events: none;
 }
 .hero::after {
@@ -385,8 +511,7 @@ address {
   border-radius: 28px;
   border: 1px solid var(--line-2);
   background: linear-gradient(160deg, #141c2d 0%, #0a0f1a 60%, #06090f 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 40px 80px -30px rgba(0, 0, 0, 0.9),
-    0 0 0 8px rgba(255, 255, 255, 0.015);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, var(--art-shadow), 0 0 0 8px var(--glow-2);
   overflow: hidden;
   animation: float 9s ease-in-out infinite;
 }
@@ -497,7 +622,8 @@ address {
   padding: 1.6rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
   transition: transform 0.35s var(--ease), border-color 0.35s, background-color 0.35s;
   overflow: hidden;
 }
@@ -506,7 +632,7 @@ address {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 80% at 0% 0%, rgba(160, 185, 230, 0.12), transparent 70%);
+  background: radial-gradient(60% 80% at 0% 0%, var(--card-glow), transparent 70%);
   opacity: 0;
   transition: opacity 0.35s;
   pointer-events: none;
@@ -526,8 +652,8 @@ address {
   height: 2.9rem;
   border-radius: 12px;
   border: 1px solid var(--line-2);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
-  color: #dfe5f0;
+  background: var(--icon-bg);
+  color: var(--icon-fg);
 }
 .card h3,
 .biz-grid h3 {
@@ -559,11 +685,11 @@ address {
   display: flex;
   gap: 1rem;
   padding: 1.6rem;
-  background: var(--bg-2);
+  background: var(--row-bg);
   transition: background-color 0.3s;
 }
 .row:hover {
-  background: #101827;
+  background: var(--row-hover);
 }
 .row-icon {
   flex: none;
@@ -588,9 +714,8 @@ address {
   padding: clamp(1.75rem, 5vw, 3.5rem);
   border-radius: 28px;
   border: 1px solid var(--line-2);
-  background: radial-gradient(80% 120% at 100% 0%, rgba(127, 166, 232, 0.1), transparent 60%),
-    linear-gradient(160deg, #111827, #090d16);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  background: var(--biz-bg);
+  box-shadow: 0 1px 0 var(--biz-inset) inset;
 }
 .biz-copy .actions {
   margin-top: 2rem;
@@ -604,7 +729,7 @@ address {
   padding: 1.4rem;
   border-radius: var(--radius);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--biz-item);
 }
 .biz-grid h3 {
   margin-top: 1rem;
@@ -695,14 +820,14 @@ address {
 .site-footer {
   border-top: 1px solid var(--line);
   padding-top: clamp(3rem, 6vw, 4.5rem);
-  background: #05080e;
+  background: var(--foot-bg);
 }
 .foot {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 2rem;
 }
-.foot-brand img {
+.foot-brand .logo {
   width: 170px;
 }
 .foot-brand p {
@@ -870,8 +995,16 @@ address {
   .mobile-nav {
     display: block;
   }
-  .brand img {
+  .brand .logo {
     width: 132px;
+  }
+  .bar-end {
+    margin-left: auto;
+  }
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 12px;
   }
 }
 
