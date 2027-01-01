@@ -1,19 +1,20 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../site';
+import { sitePath } from '../paths';
 
 const nav = [
-  { href: '/#sales', label: 'Sales' },
-  { href: '/#services', label: 'Services' },
-  { href: '/#business', label: 'For Business' },
-  { href: '/#contact', label: 'Contact' },
+  { href: sitePath('#sales'), label: 'Sales' },
+  { href: sitePath('#services'), label: 'Services' },
+  { href: sitePath('#business'), label: 'For Business' },
+  { href: sitePath('#contact'), label: 'Contact' },
 ];
 const primary = site.phones[0];
 ---
 
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label={`${site.name} home`}>
+    <a class="brand" href={sitePath()} aria-label={`${site.name} home`}>
       <span class="logo" role="img" aria-label={site.name}></span>
     </a>
 

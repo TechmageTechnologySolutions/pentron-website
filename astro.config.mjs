@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.pentroncomputers.com',
+  site: process.env.PAGES_ORIGIN || 'https://www.pentroncomputers.com',
+  base: process.env.PAGES_BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'ignore',
   build: {

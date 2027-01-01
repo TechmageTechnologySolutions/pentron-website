@@ -1,5 +1,6 @@
 ---
 import { site } from '../site';
+import { sitePath } from '../paths';
 const year = new Date().getFullYear();
 ---
 
@@ -11,10 +12,10 @@ const year = new Date().getFullYear();
     </div>
     <div class="foot-col">
       <h3>Explore</h3>
-      <a href="/#sales">Sales</a>
-      <a href="/#services">Services</a>
-      <a href="/#business">For Business</a>
-      <a href="/#contact">Contact</a>
+      <a href={sitePath('#sales')}>Sales</a>
+      <a href={sitePath('#services')}>Services</a>
+      <a href={sitePath('#business')}>For Business</a>
+      <a href={sitePath('#contact')}>Contact</a>
     </div>
     <div class="foot-col">
       <h3>Contact</h3>

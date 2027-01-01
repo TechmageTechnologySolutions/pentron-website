@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { site } from '../site';
+import { sitePath } from '../paths';
 
 interface Props {
   title?: string;
@@ -10,15 +11,17 @@ interface Props {
 
 const { title, description = site.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name}, Tirur: Computer Sales & Chip-Level Service`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImage = new URL('/og.png', site.url).href;
+const siteOrigin = Astro.site ?? new URL(site.url);
+const canonical = new URL(Astro.url.pathname, siteOrigin).href;
+const ogImage = new URL(sitePath('og.png'), siteOrigin).href;
+const isPagesPreview = siteOrigin.hostname.endsWith('.github.io');
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ComputerStore',
   name: site.name,
-  url: site.url,
-  logo: new URL('/icon-512.png', site.url).href,
+  url: new URL(sitePath(), siteOrigin).href,
+  logo: new URL(sitePath('icon-512.png'), siteOrigin).href,
   image: ogImage,
   telephone: site.phones.map((p) => p.href.replace('tel:', '')),
   email: site.emails[0],
@@ -41,7 +44,7 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex || isPagesPreview ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0a0f1a" />
     <meta name="color-scheme" content="dark light" />
     <script is:inline>
@@ -66,11 +69,11 @@ const jsonLd = {
       })();
     </script>
 
-    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={sitePath('fonts/space-grotesk.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={sitePath('favicon.ico')} sizes="any" />
+    <link rel="icon" href={sitePath('favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={sitePath('apple-touch-icon.png')} />
+    <link rel="manifest" href={sitePath('site.webmanifest')} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

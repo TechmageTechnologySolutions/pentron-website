@@ -51,6 +51,19 @@ Upload the **contents** of `dist/` to the web root (`public_html/` on cPanel). F
 same rules the Docker image uses. Cloudflare Pages, Netlify and Vercel also work: build command `npm run build`,
 output directory `dist`.
 
+## GitHub Pages
+
+In the repository's **Settings → Pages**, set the publishing source to **GitHub Actions**.
+The **Deploy to GitHub Pages** workflow builds and publishes on pushes to `main`. You can
+also run it manually from the **Actions** tab. The workflow builds for the URL in Pages settings,
+including the repository path for the default GitHub Pages URL.
+
+For a Hostinger-managed domain, add the hostname as the custom domain in **Settings → Pages**.
+For `www.pentroncomputers.com`, set Hostinger's `www` CNAME to
+`techmagetechnologysolutions.github.io`. To make the apex domain redirect to `www`, point its
+`@` A records to [GitHub Pages' addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site#configuring-an-apex-domain).
+After the DNS check passes, enable **Enforce HTTPS** and run the workflow again.
+
 ## Updating
 
 | Setup          | Command                                                    |
